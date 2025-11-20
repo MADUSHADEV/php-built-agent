@@ -1,0 +1,20 @@
+services:
+  laravel-agent:
+    build:
+      context: ./laravel-agent
+    container_name: laravel-agent
+    init: true
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/azureuser:/ansible-playbook-files:ro
+    environment:
+      - JENKINS_URL=http://127.0.0.1:8080
+      - JENKINS_AGENT_NAME=Docker-Laravel-Agent
+      - JENKINS_SECRET=
+    networks:
+      - jenkins-net
+
+networks:
+  jenkins-net:
+    driver: host
