@@ -12,9 +12,4 @@ services:
       - JENKINS_URL=http://127.0.0.1:8080
       - JENKINS_AGENT_NAME=Docker-Laravel-Agent
       - JENKINS_SECRET=
-    networks:
-      - jenkins-net
-
-networks:
-  jenkins-net:
-    driver: host
+    network_mode: host
